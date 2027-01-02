@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Jan's Muse Dash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f5efe3; --paper2:#efe6d4; --card:#fffdf8; --ink:#26221b; --muted:#6f675a;
+    --line:#e3d9c6; --teal:#17635a; --teal-soft:#e2efec; --amber:#b7791f; --amber-soft:#fdf0cd;
+    --yellow:#f6d365; --red:#b3402e; --red-soft:#fbe9e4; --green:#2e7d46; --green-soft:#e4f1e4;
+    --grey:#8a8172; --work:#3f4c63; --work-soft:#e7eaf1;
+    --radius:18px; --pad:20px; --rowpad:16px;
+    --shadow:0 1px 2px rgba(80,64,32,.05),0 10px 30px rgba(80,64,32,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,var(--paper) 0%,#f8f3e9 55%,var(--paper) 100%);
+    color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  body.compact{--pad:14px;--rowpad:10px}
+  body.compact .row-summary{display:none}
+  button,input,select{font:inherit}
+  button{min-height:40px;cursor:pointer}
+  a{color:var(--teal);font-weight:700;text-underline-offset:3px}
+  .wrap{max-width:1240px;margin:0 auto;padding:28px 20px 56px}
+  .topline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.86rem}
+  .topline .stamp{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.25;margin:14px 0 8px;letter-spacing:.01em}
+  h1 .accent{color:var(--teal)}
+  .lede{margin:0 0 20px;color:#4c463c;max-width:46em;font-size:1.02rem}
+  .chain{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+  .chain li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:500}
+  .chain li b{color:var(--teal)}
+  .chain li.chain-wide{border-radius:18px;line-height:1.55}
+  .chain .arrow{background:none;border:none;color:var(--grey);padding:6px 0}
+
+  .strategy{background:#26221b;color:#f5efe3;border-radius:22px;padding:26px;margin:0 0 22px;box-shadow:var(--shadow)}
+  .strategy h2{font-family:"Noto Serif TC",serif;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.35;margin:0 0 8px}
+  .strategy h2 .accent{color:var(--yellow)}
+  .strategy .core{font-size:1.05rem;margin:0 0 20px;color:#e9e0cd;max-width:52em}
+  .strategy .core b{color:#fff}
+  .strat-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
+  .strat-block h3{margin:0 0 10px;font-size:.92rem;letter-spacing:.1em;color:var(--yellow)}
+  .strat-block p{margin:0;color:#e9e0cd;font-size:.95rem}
+  .facet-list,.freedom-list,.break-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.95rem}
+  .facet-list li,.freedom-list li,.break-list li{color:#e9e0cd}
+  .facet-list b,.freedom-list b{color:#fff}
+  .plusminus{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .plusminus .col{border:1px solid rgba(245,239,227,.22);border-radius:14px;padding:14px 16px}
+  .plusminus h4{margin:0 0 8px;font-size:1rem}
+  .plusminus .plus h4{color:#9fd6a8}.plusminus .minus h4{color:#f0b3a3}
+  .plusminus ul{margin:0;padding-left:1.15em;color:#e9e0cd;font-size:.93rem;display:grid;gap:4px}
+  .formula{font-family:"Noto Serif TC",serif;font-size:1.7rem;font-weight:900;color:#fff;margin:0 0 4px}
+  .strategy .ask{margin:20px 0 0;padding-top:16px;border-top:1px solid rgba(245,239,227,.22);font-size:1rem;color:#fff}
+  .direction{background:var(--teal-soft);border-radius:12px;padding:10px 12px;font-size:.9rem;color:#0f4a42}
+  .direction b{color:var(--teal)}
+  .lamp{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:900;border-radius:999px;padding:3px 12px;white-space:nowrap}
+  .lamp::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid rgba(0,0,0,.12)}
+  .lamp.g{background:var(--green-soft);color:var(--green)} .lamp.g::before{background:#3d9a55}
+  .lamp.y{background:var(--amber-soft);color:#8a5d10} .lamp.y::before{background:#e8b93b}
+  .lamp.r{background:var(--red-soft);color:var(--red)} .lamp.r::before{background:#c94f38}
+  .lamp.grey{background:#ece7db;color:#6f675a} .lamp.grey::before{background:#b8ae9c}
+  .course-top{flex-wrap:wrap}
+  .standard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem;display:grid;gap:5px}
+  .standard b{color:var(--teal)}
+  .standard .std-line{display:flex;gap:8px;align-items:flex-start}
+  .standard .dot{margin-top:5px}
+  .judge{font-size:.92rem}
+  .judge b{color:var(--ink)}
+  .update-strip{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:var(--teal);
+    color:#fff;border-radius:14px;padding:12px 16px;margin:0 0 18px;font-size:.93rem}
+  .update-strip b{font-size:1rem}
+  .update-strip .when{background:rgba(255,255,255,.18);border-radius:999px;padding:1px 10px;font-weight:700;white-space:nowrap}
+  .strategy .observe{margin:14px 0 0;padding:12px 14px;border:1px solid rgba(246,211,101,.45);
+    border-radius:12px;color:#fff;font-size:.97rem}
+  .strategy .observe span{display:block;color:#e9e0cd;font-size:.9rem;margin-top:4px}
+  .stages{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0;padding:0;list-style:none}
+  .stages li{border:1px solid rgba(245,239,227,.25);border-radius:14px;padding:14px;color:#e9e0cd;font-size:.92rem}
+  .stages li b{display:block;color:#fff;font-size:1rem;margin-bottom:4px}
+  .stages li .stage-no{color:var(--yellow);font-size:.8rem;font-weight:700;letter-spacing:.08em}
+  .stages li.now{background:#2e5c3e;border-color:#4c8a5f;color:#e6f2e6}
+  .stages li.now .now-tag{display:inline-block;background:rgba(255,255,255,.16);color:#bfe6c8;
+    border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:700;margin-bottom:8px}
+  .second-curve{margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(245,239,227,.22);text-align:center}
+  .second-curve h3{font-family:"Noto Serif TC",serif;font-size:1.35rem;color:#fff;margin:0 0 10px;letter-spacing:.04em}
+  .second-curve p{margin:0 0 6px;color:#e9e0cd;font-size:1rem}
+  .second-curve .motto{color:var(--yellow);font-weight:900;font-size:1.1rem;margin-top:12px}
+  .second-curve .closing{margin-top:14px;color:#fff;font-size:.98rem}
+  @media (max-width:760px){.strat-grid{grid-template-columns:1fr}.plusminus{grid-template-columns:1fr}.strategy{padding:20px 16px}.stages{grid-template-columns:1fr 1fr}}
+  @media (max-width:460px){.stages{grid-template-columns:1fr}}
+
+  .segment-bar{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:6px;margin:0 0 16px;box-shadow:var(--shadow)}
+  .segment-bar button{flex:1;border:none;background:transparent;border-radius:999px;
+    padding:10px 12px;font-weight:700;color:#4c463c;font-size:1rem}
+  .segment-bar button .n{font-weight:500;font-size:.85rem;color:var(--muted);margin-left:6px}
+  .segment-bar button[aria-pressed="true"]{background:#26221b;color:#fff}
+  .segment-bar button[aria-pressed="true"] .n{color:rgba(255,255,255,.75)}
+  #segLife[aria-pressed="true"]{background:var(--teal)}
+  #segWork[aria-pressed="true"]{background:var(--work)}
+  .segment-bar button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+  .zone-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    border-radius:14px;padding:12px 16px;margin:6px 0 16px}
+  .zone-head h2{font-family:"Noto Serif TC",serif;margin:0;font-size:1.35rem}
+  .zone-head .hint{font-size:.9rem;opacity:.85}
+  .zone-head.life{background:var(--teal-soft);color:#0f4a42}
+  .zone-head.work{background:var(--work-soft);color:#2e3850;margin-top:36px}
+  .zone-count{background:rgba(255,255,255,.75);font-weight:700;border-radius:999px;padding:1px 10px;font-size:.85rem}
+  .group[data-domain="work"] .group-head h2{color:var(--work)}
+  .chip.life{background:var(--teal-soft);color:var(--teal)}
+  .chip.work{background:var(--work-soft);color:var(--work)}
+  .coming-sub{font-size:.85rem;color:var(--teal);margin:16px 0 8px;letter-spacing:.06em}
+  .coming-sub:first-of-type{margin-top:0}
+  .coming-sub.work{color:var(--work)}
+
+  .banner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+    background:linear-gradient(135deg,#fbe38e,#f6d365);border:1px solid #e3b93e;border-radius:var(--radius);
+    padding:16px 20px;margin-bottom:26px;box-shadow:var(--shadow)}
+  .banner p{margin:0;font-weight:700}
+  .banner p span{display:block;font-weight:500;font-size:.92rem;color:#5c4a12}
+  .banner button{background:#26221b;color:#fff;border:none;border-radius:999px;padding:10px 20px;font-weight:700}
+  .banner button:hover{background:#3d372c}
+
+  section{margin-bottom:30px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .sec-head h2{font-family:"Noto Serif TC",serif;font-size:1.45rem;margin:0}
+  .sec-head p{margin:0;color:var(--muted);font-size:.92rem}
+  .sec-count{background:var(--teal-soft);color:var(--teal);font-weight:700;border-radius:999px;padding:1px 10px;font-size:.85rem}
+
+  .courses{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .course{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+  .course-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .course h3{font-family:"Noto Serif TC",serif;font-size:1.5rem;margin:0}
+  .course .tag{font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--paper2);color:#6b5d3f;white-space:nowrap}
+  .course h4{margin:0 0 4px;font-size:.8rem;letter-spacing:.12em;color:var(--teal)}
+  .course p,.course li{font-size:.93rem}
+  .course p{margin:0}
+  .course ul{margin:0;padding-left:1.15em}
+  .course .note{background:var(--amber-soft);border-radius:12px;padding:10px 12px;font-size:.9rem}
+  .indicators{margin-top:auto;border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:8px}
+  .indicator{display:flex;gap:9px;align-items:flex-start;font-size:.9rem}
+  .dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px;border:2px solid rgba(0,0,0,.12)}
+  .dot.g{background:#3d9a55}.dot.y{background:#e8b93b}.dot.r{background:#c94f38}.dot.grey{background:#b8ae9c}
+  .indicator b{font-weight:700}
+  .indicator span{color:var(--muted)}
+
+  .controls{position:sticky;top:0;z-index:20;background:rgba(245,239,227,.94);backdrop-filter:blur(6px);
+    padding:14px 0 12px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+  .controls-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:500;color:#4c463c}
+  .pill .n{font-weight:900;color:var(--teal);margin-left:5px}
+  .pill[aria-pressed="true"]{background:#26221b;color:#fff;border-color:#26221b}
+  .pill[aria-pressed="true"] .n{color:var(--yellow)}
+  .pill.urgent[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+  .search{flex:1 1 200px;display:flex}
+  .search input{width:100%;min-height:42px;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:9px 18px;color:var(--ink)}
+  .search input:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .ghost{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 18px;font-weight:700}
+  .result-line{color:var(--muted);font-size:.88rem;margin:8px 2px 0}
+
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:26px;align-items:start}
+  .group{margin-bottom:26px;scroll-margin-top:140px}
+  .group-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+  .group-head h2{font-family:"Noto Serif TC",serif;font-size:1.3rem;margin:0}
+  .group-head .hint{color:var(--muted);font-size:.88rem}
+  .rows{display:grid;gap:10px}
+  .row{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:var(--rowpad) 18px;box-shadow:var(--shadow);color:var(--ink)}
+  .row:hover{border-color:#cdbd97}
+  .row:focus-visible,.pill:focus-visible,.ghost:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .row-main{flex:1;min-width:0}
+  .row-title{font-weight:700;font-size:1.02rem;line-height:1.45}
+  .row-summary{color:var(--muted);font-size:.92rem;margin-top:3px}
+  .row-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .chip{font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--paper2);color:#6b5d3f}
+  .chip.needs{background:var(--red-soft);color:var(--red)}
+  .chip.doing{background:var(--teal-soft);color:var(--teal)}
+  .chip.watch{background:var(--amber-soft);color:var(--amber)}
+  .chip.wait{background:#ece7db;color:#6f675a}
+  .row .chev{color:var(--grey);font-size:1.2rem;line-height:1.4;flex:none}
+  .empty{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted)}
+
+  .rail{display:grid;gap:20px;position:sticky;top:110px}
+  .rail-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);box-shadow:var(--shadow)}
+  .rail-card h2{font-family:"Noto Serif TC",serif;font-size:1.2rem;margin:0 0 12px}
+  .coming{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .coming li{display:flex;gap:12px;align-items:flex-start}
+  .date-badge{flex:none;width:52px;text-align:center;background:var(--paper2);border-radius:12px;padding:6px 2px;line-height:1.3}
+  .date-badge b{display:block;font-size:1.05rem}
+  .date-badge span{font-size:.72rem;color:var(--muted)}
+  .coming .what{font-size:.94rem}
+  .coming .what span{display:block;color:var(--muted);font-size:.85rem}
+
+  .cross-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:260px;margin:0 auto 14px}
+  .cell{position:relative}
+  .cell input{width:100%;aspect-ratio:1;text-align:center;font-size:1.35rem;font-weight:900;text-transform:uppercase;
+    border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);padding:0;min-height:52px}
+  .cell input:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .cell .num{position:absolute;top:3px;left:6px;font-size:.65rem;color:var(--grey);font-weight:700;pointer-events:none}
+  .cell.ok input{border-color:var(--green);background:var(--green-soft)}
+  .cell.bad input{border-color:var(--red);background:var(--red-soft)}
+  .clues{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:.88rem;margin-bottom:14px}
+  .clues h3{margin:0 0 4px;font-size:.85rem;color:var(--teal)}
+  .clues ol{margin:0;padding-left:1.3em}
+  .cross-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .cross-actions .primary{background:var(--teal);color:#fff;border:none;border-radius:999px;padding:9px 20px;font-weight:700}
+  .cross-msg{font-size:.9rem;color:var(--muted);margin:10px 0 0;min-height:1.4em}
+
+  dialog{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);
+    max-width:min(560px,calc(100vw - 32px));width:100%;padding:0;box-shadow:0 24px 60px rgba(50,40,15,.25)}
+  dialog::backdrop{background:rgba(38,34,27,.45)}
+  .dlg-body{padding:24px}
+  .dlg-body h2{font-family:"Noto Serif TC",serif;margin:6px 0 8px;font-size:1.4rem;line-height:1.4}
+  .dlg-body .summary{color:#4c463c;margin:0 0 14px}
+  .dlg-body ul{margin:0 0 16px;padding-left:1.2em;display:grid;gap:6px;font-size:.95rem}
+  .dlg-meta{display:flex;flex-wrap:wrap;gap:6px}
+  .request-box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px}
+  .request-box h3{margin:0 0 6px;font-size:.85rem;color:var(--teal)}
+  .request-box p{margin:0;font-size:.93rem}
+  .dlg-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .dlg-actions .primary{background:#26221b;color:#fff;border:none;border-radius:999px;padding:10px 22px;font-weight:700}
+  .copy-msg{font-size:.88rem;color:var(--green);font-weight:700;align-self:center}
+  .field{margin-bottom:18px}
+  .field h3{margin:0 0 8px;font-size:.95rem}
+  .seg{display:flex;gap:8px}
+  .seg button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;font-weight:700}
+  .seg button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .toggles{display:grid;gap:4px}
+  .toggles label{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer;min-height:42px}
+  .toggles label:hover{background:var(--paper)}
+  .toggles input{width:20px;height:20px;accent-color:var(--teal);flex:none}
+  footer{color:var(--muted);font-size:.86rem;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+  [hidden]{display:none !important}
+
+  @media (max-width:1020px){
+    .courses{grid-template-columns:repeat(2,1fr)}
+    .layout{grid-template-columns:1fr}
+    .rail{position:static;grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .wrap{padding:20px 14px 48px}
+    .courses{grid-template-columns:1fr}
+    .rail{grid-template-columns:1fr}
+    .controls{position:static}
+    .group{scroll-margin-top:16px}
+    .search{flex-basis:100%;order:3}
+    .row{padding:var(--rowpad) 14px}
+    .banner button{width:100%}
+    .segment-bar button{padding:9px 4px;font-size:.95rem}
+    .segment-bar button .n{margin-left:3px;font-size:.8rem}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline">
+    <span>2027 年 1 月 2 日，星期六。先看方向，再看清單。</span>
+    <span class="stamp">本次更新：2027 年 1 月 2 日（意義課／關係課）· 數據快照：1 月 2 日 07:00（Asia/Taipei）</span>
+  </div>
+  <div class="update-strip" role="note">
+    <b>本次更新已上線</b><span class="when">2027-01-02 意義課更新</span>
+    <span>十年回憶錄第一篇《藏壽司那一桌》已收下存檔，本月有進度，意義課由灰燈轉綠燈；關係課補記 1 月 1 日全家藏壽司提前幫媽媽過生日聚會，綠燈維持。四門課現為健康黃、關係綠、學習黃、意義綠。</span>
+  </div>
+  <h1>人生課程表：<span class="accent">方向先行，數據說話</span></h1>
+  <p class="lede">我是誰只是名片。這一頁把鏈條往下走完：願景是什麼、推薦怎麼做、現在在做什麼、幹成什麼樣算數。2027 主軸是大道至簡・由繁入簡：降低個人依賴、放大管理價值、增加人生自由。工作與生活分區呈現：切到「生活」只看人生課程表與個人事項，切到「工作」只看核價、會議與交付。</p>
+  <ul class="chain" aria-label="我是誰、願景、推薦、在做什麼與算數的標準">
+    <li><b>我是誰</b>　是一個習慣透過解決問題來創造價值的人</li><li class="arrow" aria-hidden="true">→</li>
+    <li><b>願景</b>　追求三個層次的自由（經營／財務／人生）</li><li class="arrow" aria-hidden="true">→</li>
+    <li><b>推薦</b>　人生資源重新配置</li><li class="arrow" aria-hidden="true">→</li>
+    <li><b>在做什麼</b>　進行一場個人轉型，讓這些成就真正服務於未來的人生</li><li class="arrow" aria-hidden="true">→</li>
+    <li><b>算數的標準</b>　四門課燈號標準已定版 2027-01-02</li>
+  </ul>
+
+  <section class="strategy" aria-labelledby="strategyH">
+    <h2 id="strategyH">2027 個人戰略：<span class="accent">大道至簡・由繁入簡</span></h2>
+    <p class="core">降低個人依賴、放大管理價值、增加人生自由。<b>真正的成果，不是裕仁完成更多工作，而是裕仁不在場，系統依然有效運作。</b></p>
+    <div class="strat-grid">
+      <div class="strat-block">
+        <h3>四個面向</h3>
+        <ul class="facet-list">
+          <li><b>經營者</b>　重視結果、責任與價值創造</li>
+          <li><b>探索者</b>　對新科技保持好奇，不願停止學習</li>
+          <li><b>建構者</b>　不滿足於使用工具，要建立自己的管理體系</li>
+          <li><b>傳承者</b>　讓累積多年的經驗，成為可以持續運作的資產</li>
+        </ul>
+        <p class="observe">習慣透過解決問題來創造價值；但有時候會把「事情沒有做好」，轉化成「自己還需要做更多」。<span>這可能是成功的原因，也是未來需要突破的地方。</span></p>
+      </div>
+      <div class="strat-block">
+        <h3>三層自由</h3>
+        <ul class="freedom-list">
+          <li><b>經營自由</b>　不靠個人大量投入維持組織運作</li>
+          <li><b>財務自由</b>　穩定保障，擁有選擇工作與生活的權利</li>
+          <li><b>人生自由</b>　按自己的意願安排時間、學習、旅行、生活</li>
+        </ul>
+        <p style="margin-top:10px">AI 管理中心、知識庫、Dashboard、自動化是通往自由的工具，不是目的。</p>
+      </div>
+      <div class="strat-block">
+        <h3>資源重新配置</h3>
+        <p style="margin-bottom:12px">2027 年不再全面增加新的目標，而是進行一次人生資源重新配置。</p>
+        <div class="plusminus">
+          <div class="col plus"><h4>增加</h4><ul>
+            <li>戰略思考</li><li>人才培育</li><li>知識沉澱</li>
+            <li>健康與生活時間</li><li>真正有價值的學習</li><li>自主選擇</li>
+          </ul></div>
+          <div class="col minus"><h4>減少</h4><ul>
+            <li>細節介入</li><li>親自執行</li><li>重複工作</li>
+            <li>無效忙碌</li><li>工具與平台的反覆測試</li><li>不必要的責任</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="strat-block">
+        <h3>三個突破</h3>
+        <ul class="break-list">
+          <li>從控制結果　→　信任機制</li>
+          <li>從證明自己　→　成就他人</li>
+          <li>從創造價值　→　享受價值</li>
+        </ul>
+        <h3 style="margin-top:20px">管理理念</h3>
+        <p class="formula">E = M × C²</p>
+        <p>Effectiveness = Management × Clarity × Consistency<br>管理成效 ＝ 管理機制 × 清晰 × 一致（象徵公式，非科學定律）</p>
+      </div>
+    </div>
+    <div class="strat-block" style="margin-top:24px">
+      <h3>裕仁的人生與管理演進</h3>
+      <ol class="stages">
+        <li><span class="stage-no">第一階段</span><b>能力累積</b>專業、技術、經驗</li>
+        <li><span class="stage-no">第二階段</span><b>價值創造</b>經營、管理、組織、績效</li>
+        <li class="now"><span class="now-tag">目前推定階段</span><span class="stage-no">第三階段</span><b>價值資產化</b>AI、制度、知識、人才傳承</li>
+        <li><span class="stage-no">第四階段</span><b>人生自主化</b>自由、健康、智慧、生活</li>
+      </ol>
+      <p style="margin-top:12px">正在把自己從一個不可或缺的管理者，轉化成一個建立管理機制的人；接下來，更需要將管理世界的能力，運用到管理自己的人生。</p>
+    </div>
+    <p class="ask">每一項新工作開始前先問：這是在增加長期價值，還是消耗時間？</p>
+    <div class="second-curve">
+      <h3>裕仁・人生第二曲線</h3>
+      <p>前半生，精進能力，創造價值。</p>
+      <p>後半生，沉澱智慧，享受人生。</p>
+      <p class="motto">有所為，有所不為。</p>
+      <p class="closing">不要只規劃一個更成功的管理系統，也要規劃一個更幸福的自己。</p>
+    </div>
+  </section>
+
+  <div class="segment-bar" role="group" aria-label="工作與生活分區">
+    <button type="button" class="seg-btn" id="segAll" data-segment="all" aria-pressed="true">全部<span class="n" data-seg-count="all">18 件</span></button>
+    <button type="button" class="seg-btn" id="segLife" data-segment="life" aria-pressed="false">生活<span class="n" data-seg-count="life">14 件</span></button>
+    <button type="button" class="seg-btn" id="segWork" data-segment="work" aria-pressed="false">工作<span class="n" data-seg-count="work">4 件</span></button>
+  </div>
+
+  <div class="banner" role="region" aria-label="需要你處理">
+    <p><span id="bannerTitle" style="display:inline;font-weight:700;font-size:1rem;color:inherit">需要你處理：3 件</span><span id="bannerSub">生活區 2 件、工作區 1 件。1) Google 安全提醒確認（1 月 1 日晚間四項帳號活動，待確認是否本人操作）；2) 讀書心得空間接進讀書晨報（待提供 12 月 28 日後標題／檔案／連結，下一次更新 1 月 2 日 11:15）；3) 勞保遺屬年金補件（勾選後送回，是否已送出未確認、無已知期限）。其餘 Muse 監控中，不用你盯。</span></p>
+    <button type="button" id="bannerBtn">只看需要你的</button>
+  </div>
+
+  <section data-section="courses" data-domain="life" aria-labelledby="coursesH">
+    <div class="sec-head">
+      <h2 id="coursesH">人生課程表</h2>
+      <span class="chip life">生活區</span>
+      <p>四門課是長征方向。<b>燈號標準已於 2027-01-02 定版</b>，每門課下方列明綠／黃／紅門檻，並依各自日期的最新已確認數字判燈。關係課判燈註明：GitHub 讀書心得分享計入實質聯繫的一種形式，1 月 1 日全家藏壽司聚會亦計入本週實質聯繫。意義課本月已有回憶錄進度，按定版標準判綠燈。</p>
+    </div>
+    <div class="courses">
+      <article class="course">
+        <div class="course-top"><h3>健康</h3><span class="lamp y">黃燈</span><span class="tag">身體是本金</span></div>
+        <div><h4>長征方向</h4><p>每日 30 分鐘有氧加 10 分鐘力量訓練，每年全面體檢 1 次，量化睡眠、步數與心率，每季分析優化。</p></div>
+        <div><h4>中期目標</h4><ul><li>睡眠週平均 7 小時，REM 超過 50 分鐘</li><li>運動每週 3 次達標</li><li>體檢正式報告到手後逐項追蹤</li></ul></div>
+        <div><h4>短期行動</h4><ul><li>牙科術後限制守到 1 月 5 日</li><li>早餐蛋白質 25 克，守 16:8 進食窗口</li></ul></div>
+        <div class="standard"><b>燈號標準（2027-01-02 定版）</b>
+          <div class="std-line"><span class="dot g"></span><span>綠：週平均睡眠 ≥6:30 且 REM ≥50 分、運動 ≥3 次／週</span></div>
+          <div class="std-line"><span class="dot y"></span><span>黃：睡眠 6:00–6:30 或運動 2 次／週</span></div>
+          <div class="std-line"><span class="dot r"></span><span>紅：睡眠 &lt;6:00 或連續三夜 REM &lt;25 分</span></div>
+        </div>
+        <p class="judge"><b>本期判燈：黃燈。</b>最新已確認 12 月 30 日夜睡眠約 6:11，落在黃燈區間；近 4 夜 REM 平均約 31 分，未達綠燈 ≥50 分；本週運動次數尚未結算。紅燈條件（週平均 &lt;6:00 或連續三夜 REM &lt;25 分）在現有快照未確認成立。</p>
+        <div class="indicators">
+          <div class="indicator"><span class="dot y"></span><div><b>睡眠 12 月 30 日夜實際約 6:11</b> <span>最新已確認，落在黃燈區間 6:00–6:30；綠燈門檻週平均 ≥6:30（中期目標 ≥7:00）；12 月 31 日夜尚未同步（iPhone 離線）</span></div></div>
+          <div class="indicator"><span class="dot y"></span><div><b>REM 12 月 30 日夜 55 分</b> <span>綠燈門檻 ≥50 分，單夜達標；近 4 夜平均約 31 分，未達綠燈</span></div></div>
+          <div class="indicator"><span class="dot g"></span><div><b>飲食 1 月 1 日早上蛋白質合計約 34 克</b> <span>參考目標 ≥25 克，方向正確</span></div></div>
+          <div class="indicator"><span class="dot y"></span><div><b>牙科術後限制至 1 月 5 日</b> <span>不喝酒、不劇烈運動、不喝咖啡因飲料，限制期內守住</span></div></div>
+        </div>
+      </article>
+
+      <article class="course">
+        <div class="course-top"><h3>關係</h3><span class="lamp g">綠燈</span><span class="tag">全家聚會＋GitHub 分享</span></div>
+        <div><h4>長征方向</h4><p>課程表原訂每週家庭讀書會 1 小時，目前改為利用 GitHub 把<a href="https://janwangg.github.io/Reading-Notes/" target="_blank" rel="noopener">讀書心得分享</a>（每日自動更新推送）；Coffee Time 談心 1 小時、好友每季相聚 3 小時維持原訂。</p></div>
+        <div class="note">這門課的對象在 2026 年變了。家庭讀書會的形式先換成 GitHub 讀書心得分享，讓學習成果持續被看見；其餘陪伴形式慢慢來，不急著定。</div>
+        <div><h4>中期目標</h4><ul><li>GitHub 讀書心得分享持續進行，每日自動更新推送</li><li>好友相聚維持每季 1 次</li></ul></div>
+        <div class="standard"><b>燈號標準（2027-01-02 定版）</b>
+          <div class="std-line"><span class="dot g"></span><span>綠：每週有 1 次實質聯繫（家人／朋友／同事培養；GitHub 讀書心得分享計入實質聯繫的一種形式）</span></div>
+          <div class="std-line"><span class="dot y"></span><span>黃：兩週 1 次實質聯繫</span></div>
+          <div class="std-line"><span class="dot r"></span><span>紅：一個月無實質聯繫</span></div>
+        </div>
+        <p class="judge"><b>本期判燈：綠燈，維持。</b>判燈依據：原訂每週家庭讀書會 1 小時，目前改為利用 GitHub 把讀書心得分享（每日自動更新推送），分享持續進行中，計入實質聯繫的一種形式；另補記 2027 年 1 月 1 日全家在藏壽司提前幫媽媽過生日聚會，本週實質聯繫明確，達每週 1 次綠燈標準。</p>
+        <div class="indicators">
+          <div class="indicator"><span class="dot g"></span><div><b>1 月 1 日全家藏壽司聚會</b> <span>提前幫媽媽過生日，全家聚會；計入本週實質聯繫，關係課綠燈維持</span></div></div>
+          <div class="indicator"><span class="dot g"></span><div><b>GitHub 讀書心得分享進行中</b> <span>原訂每週家庭讀書會 1 小時，現改為 <a href="https://janwangg.github.io/Reading-Notes/" target="_blank" rel="noopener">janwangg.github.io/Reading-Notes</a> 每日自動更新推送；計入實質聯繫，達每週 1 次綠燈標準</span></div></div>
+          <div class="indicator"><span class="dot grey"></span><div><b>每季 3 小時</b> <span>好友相聚，2027 年第一季待安排</span></div></div>
+        </div>
+      </article>
+
+      <article class="course">
+        <div class="course-top"><h3>學習</h3><span class="lamp y">黃燈</span><span class="tag">思考是學習 50 年起</span></div>
+        <div><h4>長征方向</h4><p>每日固定時段閱讀，聽書減少眼疲勞，以興趣為導向，學攝影剪輯，也嘗試園藝、書法、繪畫、音樂。</p></div>
+        <div><h4>中期目標</h4><ul><li>泰語日常溝通：點餐、問路、閒聊能應付</li><li>數據科學學習空間 21 章讀完並給回饋</li></ul></div>
+        <div><h4>短期行動</h4><ul><li>晨報與課程筆記每日產出、每日歸檔</li><li>讀書心得空間每日 11:15 自動更新</li></ul></div>
+        <div class="standard"><b>燈號標準（2027-01-02 定版）</b>
+          <div class="std-line"><span class="dot g"></span><span>綠：晨報五板塊齊全＋課程筆記當日歸檔</span></div>
+          <div class="std-line"><span class="dot y"></span><span>黃：缺一板塊</span></div>
+          <div class="std-line"><span class="dot r"></span><span>紅：連續兩天無產出</span></div>
+        </div>
+        <p class="judge"><b>本期判燈：黃燈。</b>課程筆記持續產出並歸檔（1 月 1 日新增 16 篇），但讀書晨報來源待接、五板塊齊全無法確認，屬缺一板塊；每日有產出，未達紅燈。</p>
+        <div class="indicators">
+          <div class="indicator"><span class="dot g"></span><div><b>課程 23 門共 1,570 篇</b> <span>1 月 1 日新增 16 篇；聽書 85 則（1 月 1 日新增《無限可能》）；讀書晨報最新 Day 202（12 月 27 日），知識沉澱持續增加</span></div></div>
+          <div class="indicator"><span class="dot y"></span><div><b>讀書晨報來源待接</b> <span>待 Jan 提供 12 月 28 日後讀書晨報的標題、檔案或連結，待接上才算沉澱完整</span></div></div>
+          <div class="indicator"><span class="dot y"></span><div><b>泰語日常溝通進行中</b> <span>目標日常溝通，持續累積中</span></div></div>
+        </div>
+      </article>
+
+      <article class="course">
+        <div class="course-top"><h3>意義</h3><span class="lamp g">綠燈</span><span class="tag">回憶錄第一篇已存檔</span></div>
+        <div><h4>長征方向</h4><p>完成「十年回憶錄計畫」，記錄人生經歷與智慧。資助 1 名貧困學生，定期通信鼓勵其學業。</p></div>
+        <div><h4>中期目標</h4><ul><li>回憶錄每月有進度：寫一段或整理一章</li><li>資助對象與通信節奏定下來</li></ul></div>
+        <div><h4>短期行動</h4><ul><li>第一篇《藏壽司那一桌》已收下存檔（2027 年 1 月 2 日）</li><li>下個月續寫下一段，維持每月進度</li></ul></div>
+        <div class="standard"><b>燈號標準（2027-01-02 定版）</b>
+          <div class="std-line"><span class="dot g"></span><span>綠：每月回憶錄有進度（寫一段／整理一章）</span></div>
+          <div class="std-line"><span class="dot y"></span><span>黃：季度有進度</span></div>
+          <div class="std-line"><span class="dot r"></span><span>紅：半年無動靜</span></div>
+        </div>
+        <p class="judge"><b>本期判燈：綠燈。</b>2027 年 1 月 2 日，十年回憶錄第一篇《藏壽司那一桌》已收下存檔，本月有進度，符合定版綠燈標準（每月回憶錄有進度）。</p>
+        <div class="indicators">
+          <div class="indicator"><span class="dot g"></span><div><b>十年回憶錄第一篇《藏壽司那一桌》</b> <span>2027 年 1 月 2 日已收下存檔，本月進度已記，意義課判綠燈</span></div></div>
+          <div class="indicator"><span class="dot grey"></span><div><b>資助 1 名學生</b> <span>定期通信，啟動狀態待確認</span></div></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="controls" aria-label="篩選與搜尋">
+    <div class="controls-row">
+      <div class="pills" id="pills" role="group" aria-label="狀態篩選"></div>
+      <label class="search"><span class="sr" hidden>搜尋</span><input id="searchInput" type="search" placeholder="搜尋事項，例如 FCN、睡眠、T100" aria-label="搜尋事項"></label>
+      <button type="button" class="ghost" id="customizeBtn">自訂版面</button>
+    </div>
+    <p class="result-line" id="resultLine" aria-live="polite"></p>
+  </div>
+
+  <div class="layout">
+    <main id="groups" aria-label="事項清單"></main>
+
+    <aside class="rail">
+      <div class="rail-card" data-section="coming" id="comingCard">
+        <h2>即將到來</h2>
+        <h3 class="coming-sub" data-domain="life">生活</h3>
+        <ul class="coming">
+          <li data-domain="life"><div class="date-badge"><span>1 月</span><b>2 日</b></div><div class="what">睡眠檢查<span>08:00，12 月 31 日夜待同步</span></div></li>
+          <li data-domain="life"><div class="date-badge"><span>1 月</span><b>2 日</b></div><div class="what">讀書心得空間更新<span>11:15</span></div></li>
+          <li data-domain="life"><div class="date-badge"><span>1 月</span><b>2 日</b></div><div class="what">飲食檢查<span>14:00</span></div></li>
+          <li data-domain="life"><div class="date-badge"><span>1 月</span><b>5 日</b></div><div class="what">牙科術後限制結束<span>一週限制到此日為止</span></div></li>
+          <li data-domain="life"><div class="date-badge"><span>1 月</span><b>7 日</b></div><div class="what">嘉得牙醫回診<span>16:45，16:15 出發</span></div></li>
+          <li data-domain="life"><div class="date-badge"><span>1 月</span><b>13 日</b></div><div class="what">FCN 配息<span>US$2,508.40</span></div></li>
+        </ul>
+        <h3 class="coming-sub work" data-domain="work">工作</h3>
+        <ul class="coming">
+          <li data-domain="work"><div class="date-badge"><span>1 月</span><b>2 日</b></div><div class="what">Gmail／Outlook 必處理過濾<span>08:34／08:50（台北時間）</span></div></li>
+          <li data-domain="work"><div class="date-badge"><span>1 月</span><b>2–3 日</b></div><div class="what">設備會議<span>18:00，假期是否照常未確認</span></div></li>
+          <li data-domain="work"><div class="date-badge"><span>1 月</span><b>4 日</b></div><div class="what">T100 錨點卡<span>14:40</span></div></li>
+          <li data-domain="work"><div class="date-badge"><span>1 月</span><b>7 日</b></div><div class="what">Slack PriMe 自動回免費方案<span>不扣款</span></div></li>
+        </ul>
+      </div>
+
+      <div class="rail-card" data-section="crossword" data-domain="life">
+        <h2>每日填字 4×4</h2>
+        <div class="cross-grid" id="crossGrid" aria-label="填字格"></div>
+        <div class="clues">
+          <div><h3>橫向</h3><ol>
+            <li>溫暖的</li><li>區域／範圍</li><li>閱讀</li><li>製造（過去式）</li>
+          </ol></div>
+          <div><h3>直向</h3><ol>
+            <li>溫暖的</li><li>區域／範圍</li><li>閱讀</li><li>製造（過去式）</li>
+          </ol></div>
+        </div>
+        <div class="cross-actions">
+          <button type="button" class="primary" id="checkBtn">檢查答案</button>
+          <button type="button" class="ghost" id="clearBtn">清除</button>
+        </div>
+        <p class="cross-msg" id="crossMsg" aria-live="polite">橫直都是真英文單字。填好的字母會存在這台裝置上。</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <p>數據口徑：快照 2027-01-02 07:00（Asia/Taipei）；FCN／T100 為 12 月 31 日結算；睡眠最新已確認 12 月 30 日夜（12 月 31 日夜未同步、iPhone 離線）；飲食／讀書／信件為 1 月 1 日記錄。沒有數字的欄位明說待確認，不用感覺補。四門課燈號按 2027-01-02 定版標準判讀：健康黃燈、關係綠燈（1 月 1 日全家藏壽司聚會補記）、學習黃燈、意義綠燈（回憶錄第一篇《藏壽司那一桌》1 月 2 日已存檔，本月有進度）。</p>
+  </footer>
+</div>
+
+<dialog id="detailDlg" aria-labelledby="dlgTitle">
+  <div class="dlg-body">
+    <div class="dlg-meta" id="dlgMeta"></div>
+    <h2 id="dlgTitle"></h2>
+    <p class="summary" id="dlgSummary"></p>
+    <ul id="dlgDetails"></ul>
+    <div class="request-box">
+      <h3>複製這句，貼回對話就能繼續</h3>
+      <p id="dlgRequest"></p>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" class="primary" id="copyBtn">複製給 Muse 的話</button>
+      <button type="button" class="ghost" id="closeDlg">關閉</button>
+      <span class="copy-msg" id="copyMsg" aria-live="polite"></span>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="customDlg" aria-labelledby="customTitle">
+  <div class="dlg-body">
+    <h2 id="customTitle" style="margin-top:0">自訂版面</h2>
+    <div class="field">
+      <h3>密度</h3>
+      <div class="seg" role="group" aria-label="密度">
+        <button type="button" id="densityComfy" aria-pressed="true">舒適</button>
+        <button type="button" id="densityCompact" aria-pressed="false">精簡</button>
+      </div>
+    </div>
+    <div class="field">
+      <h3>顯示區塊</h3>
+      <div class="toggles" id="sectionToggles"></div>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" class="primary" id="closeCustom">完成</button>
+      <span class="copy-msg" style="color:var(--muted)">設定存在這台裝置上</span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var STATUS = {
+    needs:{label:"需要你", cls:"needs"},
+    doing:{label:"進行中", cls:"doing"},
+    watch:{label:"監控中", cls:"watch"},
+    wait:{label:"等待中", cls:"wait"}
+  };
+  var GROUPS = [
+    {id:"health", domain:"life", title:"健康", hint:"睡眠、飲食、運動、體檢"},
+    {id:"money", domain:"life", title:"金錢", hint:"年金補件、FCN 監控、保費與待出貨訂單"},
+    {id:"learning", domain:"life", title:"學習", hint:"晨報、課程、泰語、數據科學"},
+    {id:"work", domain:"work", title:"工作事項", hint:"核價錨點、會議、信件過濾、交付確認"}
+  ];
+  var GROUP_DOMAIN = {};
+  GROUPS.forEach(function(g){ GROUP_DOMAIN[g.id] = g.domain; });
+  var SEGMENTS = {
+    all:{label:"全部"},
+    life:{label:"生活區", hint:"人生課程表之外，健康、金錢、學習的個人事項"},
+    work:{label:"工作區", hint:"核價、會議、信件與交付確認，與生活區分開看"}
+  };
+  function domainOf(item){ return GROUP_DOMAIN[item.group]; }
+  var ITEMS = [
+    {id:"dental", group:"health", status:"doing", date:"限制至 1 月 5 日 · 回診 1 月 7 日",
+     title:"牙科術後一週限制與回診",
+     summary:"限制至 1 月 5 日（不喝酒、不劇烈運動、不喝咖啡因飲料）；嘉得牙醫回診 1 月 7 日 16:45，16:15 出發提醒已排。",
+     details:["術後限制至 2027 年 1 月 5 日：不喝酒、不劇烈運動、不喝咖啡因飲料。","嘉得牙醫回診 1 月 7 日 16:45。","16:15 出發提醒已排。"],
+     request:"請繼續提醒我牙科術後限制到 2027 年 1 月 5 日，並在 1 月 7 日 16:45 嘉得牙醫回診前提醒我 16:15 出發。"},
+    {id:"sleep", group:"health", status:"watch", date:"最新已確認 12 月 30 日夜",
+     title:"睡眠週平均 7 小時／REM >50 分",
+     summary:"12 月 31 日夜未同步，最新已確認 12 月 30 日夜實際約 6:11、REM 55 分；下一次檢查 1 月 2 日 08:00，監控續跑至叫停。",
+     details:["目標：睡眠週平均 ≥7:00，REM >50 分。","12 月 31 日夜尚未同步（iPhone 離線），不讀成沒睡。","最新已確認 12 月 30 日夜：實際約 6:11，REM 55 分（單夜達標，近 4 夜平均約 31 分）。","下一次檢查 1 月 2 日 08:00，監控續跑至叫停。"],
+     request:"請回報我最近的睡眠數字，對照週平均 7 小時與 REM 超過 50 分鐘的目標；12 月 31 日夜未同步的話請先確認同步狀態。"},
+    {id:"diet", group:"health", status:"doing", date:"2027 年 1 月 1 日更新",
+     title:"飲食：早餐蛋白質 25 克／16:8",
+     summary:"1 月 1 日早上合計約 34 克達標、午餐藏壽司已記錄、深色蔬菜與水果仍不足；下一次檢查 1 月 2 日 14:00。",
+     details:["早餐蛋白質目標 ≥25 克，16:8 進食窗口。","1 月 1 日早上蛋白質合計約 34 克，達標。","午餐藏壽司已記錄，深色蔬菜與水果仍不足。","下一次檢查 1 月 2 日 14:00。"],
+     request:"請檢查我今天的飲食記錄，早餐蛋白質是否達到 25 克，是否守住 16:8 進食窗口，深色蔬菜與水果是否補足。"},
+    {id:"exercise", group:"health", status:"doing", date:"本週 12 月 28 日至 1 月 3 日",
+     title:"運動：跑步與肌力每週 3 次",
+     summary:"本週 12 月 28 日至 1 月 3 日，1 月 1 日早上已跑步，次數 Jan 自行查看；Keep／Garmin 數據以後同步進 Apple 健康。",
+     details:["目標：跑步與肌力每週 3 次，本週 12 月 28 日至 1 月 3 日。","1 月 1 日早上已跑步。","次數由 Jan 自行查看，不做每週自動檢查。","Keep／Garmin 數據以後同步進 Apple 健康。"],
+     request:"請讀 Apple 健康，核對我本週運動次數是否達到每週 3 次。"},
+    {id:"exam", group:"health", status:"wait", date:"正式報告數值頁待傳",
+     title:"體檢正式報告數值頁",
+     summary:"12 月 30 日立達診所初版解說已收到（優先處理：無，項目清單無數值），待正式報告數值頁傳來後逐項整理。",
+     details:["12 月 30 日立達診所初版解說已收到，優先處理：無。","初版只有項目清單、沒有數值。","待正式報告數值頁傳來後逐項整理。"],
+     request:"我會傳體檢正式報告有數值的頁面。請逐項抄錄，分正常、邊界、異常，列出要問醫師的問題。"},
+
+    {id:"pension", group:"money", status:"needs", date:"無已知期限 · 是否已送出未確認",
+     title:"勞保遺屬年金補件：勾選後送回",
+     summary:"已決定遺屬年金、喪葬津貼已領，剩勾選送回勞保局補件重新審查；是否已送出未確認，無已知期限。",
+     details:["已決定領遺屬年金，一次領已排除。","喪葬津貼已領。","剩勾選遺屬年金，送回勞保局補件重新審查。","是否已送出未確認，無已知期限。"],
+     request:"請繼續處理勞保遺屬年金補件。已知決策是領遺屬年金，不領一次領，喪葬津貼已領。請提醒我勾選與送回的下一步，並在我送出後幫我結案。"},
+    {id:"fcn", group:"money", status:"watch", date:"12 月 31 日收盤 · 到期 2027 年 3 月 12 日",
+     title:"FCN US$200,000 唯讀監控",
+     summary:"旗標「注意」；NVDA 12 月 31 日收 US$134.85（65.24%），距 EKI US$134.35 僅 US$0.50，盤中低 US$133.91 已跌破 EKI，TSM 83.77%、MU 79.53%、GLW 81.21%，KO 未成立，第 9 項給付條件待確認；下一配息日 1 月 13 日 US$2,508.40，到期 2027 年 3 月 12 日。",
+     details:["旗標「注意」，唯讀監控。","NVDA 12 月 31 日收 US$134.85（65.24%），距 EKI US$134.35 僅 US$0.50。","盤中低 US$133.91，已跌破 EKI。","TSM 83.77%、MU 79.53%、GLW 81.21%。","KO 未成立，第 9 項給付條件待確認。","下一配息日 1 月 13 日，US$2,508.40；到期 2027 年 3 月 12 日。"],
+     request:"請回報 FCN 最新檢查結果：四檔標的相對期初價百分比、最差標的距 EKI 的緩衝、旗標等級。只做唯讀監控。"},
+    {id:"my9", group:"money", status:"wait", date:"待出貨通知",
+     title:"MY9 龍舌蘭 1800 Añejo 6 瓶 NT$8,400",
+     summary:"貨到付款含運、等出貨通知、勿重複下單、術後限制期內到貨先放著。",
+     details:["1800 Añejo 共 6 瓶，NT$8,400，貨到付款含運。","等出貨通知，勿重複下單。","術後限制期內到貨先放著。"],
+     request:"請查 MY9 龍舌蘭 6 瓶訂單是否有出貨通知。總計 NT$8,400 貨到付款，勿重複下單。"},
+    {id:"insurance", group:"money", status:"watch", date:"下次約 2027 年 12 月底",
+     title:"保費年度扣繳",
+     summary:"國泰人壽 83,342 元已於 12 月 29 日自動扣繳、富邦人壽 28,810 元已於 12 月 28 日入帳；下次約 2027 年 12 月底，12 月 15 日合併提醒確認帳戶／卡片狀態。",
+     details:["國泰人壽 83,342 元，已於 12 月 29 日自動扣繳。","富邦人壽 28,810 元，已於 12 月 28 日入帳。","下次約 2027 年 12 月底。","12 月 15 日合併提醒，確認帳戶／卡片狀態。"],
+     request:"請在 12 月 15 日合併提醒我確認保費扣繳的帳戶與卡片狀態，國泰人壽與富邦人壽下次約 2027 年 12 月底扣繳。"},
+
+    {id:"reading", group:"learning", status:"needs", date:"下一次自動更新 1 月 2 日 11:15",
+     title:"讀書心得空間：接進每日讀書晨報",
+     summary:"待 Jan 提供 12 月 28 日後讀書晨報的標題、檔案或連結；下一次自動更新 1 月 2 日 11:15（台北時間）。1 月 1 日更新：聽書新增《無限可能》、課程新篇 16 篇已同步網站，讀書晨報最新仍 Day 202。",
+     details:["待 Jan 提供 12 月 28 日後讀書晨報的標題、檔案或連結，以接進每日更新。","下一次自動更新 1 月 2 日 11:15（台北時間）。","1 月 1 日更新：聽書新增《無限可能》，課程新篇 16 篇已同步網站。","課程 23 門共 1,570 篇、聽書 85 則，讀書晨報最新仍 Day 202（12 月 27 日）。"],
+     request:"讀書晨報我每天有產出，最新只查到 12 月 27 日 Day 202。我會提供 12 月 28 日後晨報的標題、檔案或連結，請接進讀書心得空間的每日更新。"},
+    {id:"thai", group:"learning", status:"doing", date:"長期目標",
+     title:"泰語日常溝通",
+     summary:"點餐句卡已完成，新年致詞已於 12 月 19 日使用，日常溝通持續累積。",
+     details:["目標：日常溝通能應付，點餐、問路、閒聊。","點餐句卡已完成。","新年致詞已於 12 月 19 日使用，日常溝通持續累積。"],
+     request:"請繼續泰語日常溝通練習，朝日常溝通能應付的目標推進。"},
+    {id:"datasci", group:"learning", status:"wait", date:"待試讀回饋",
+     title:"數據科學學習空間 21 章",
+     summary:"範例已全部實跑通過、16 章預期輸出已修正，待 Jan 試讀回饋。",
+     details:["共 21 章，範例已全部實跑通過。","16 章預期輸出已修正。","待 Jan 試讀回饋。"],
+     request:"我試讀了數據科學學習空間，請依我的回饋調整教材深度與範例。"},
+    {id:"insight", group:"learning", status:"wait", date:"試跑 12 月 12 日至 18 日已結束",
+     title:"晨報洞見增量試跑",
+     summary:"試跑 12 月 12 日至 18 日共 22 句已結束，待 Jan 回覆有無改變決策，再決定續跑／調整／移除排程。",
+     details:["試跑 12 月 12 日至 18 日已結束，共 22 句。","待 Jan 回覆有無哪一句改變決策。","再決定續跑、調整或移除排程。"],
+     request:"晨報洞見增量試跑 12 月 12 日至 18 日已結束，共 22 句。請整理這 22 句，幫我決定續跑、調整或停止。"},
+    {id:"morningdraft", group:"learning", status:"wait", date:"12 月 16 日交付",
+     title:"晨報草稿 v0.1",
+     summary:"12 月 16 日五板塊草稿已交付、「我的理解」留白，待 Jan 決定是否改為每日。",
+     details:["12 月 16 日五板塊晨報草稿 v0.1 已交付。","「我的理解」留白。","待 Jan 決定是否改為每日。"],
+     request:"晨報草稿 v0.1 我看過了，請依我的回饋決定是否改為每日產出。"},
+
+    {id:"t100", group:"work", status:"watch", date:"12 月 31 日結算 · 下一張 1 月 4 日 14:40",
+     title:"T100 錨點卡",
+     summary:"12 月 31 日結算：布倫特 3 月合約 US$90.33、銅 US$12,280、鋁 US$2,485；下一張 1 月 4 日 14:40。",
+     details:["12 月 31 日結算：布倫特 3 月合約 US$90.33。","銅 US$12,280、鋁 US$2,485，皆 12 月 31 日結算。","下一張 1 月 4 日 14:40。"],
+     request:"請產出今天的 T100 錨點卡：布倫特、銅、鋁最新結算，對錨點的差距與會上姿態。"},
+    {id:"equip", group:"work", status:"doing", date:"每日 18:00 至 1 月 3 日",
+     title:"設備會議每日 18:00",
+     summary:"排至 1 月 3 日，含假期場次是否照常尚未確認。",
+     details:["每日 18:00，排至 1 月 3 日。","含假期場次是否照常尚未確認。"],
+     request:"請確認設備會議假期場次是否照常，排程到 2027 年 1 月 3 日每日 18:00。"},
+    {id:"email", group:"work", status:"needs", date:"Google 安全提醒待確認 · 1 月 1 日晚間",
+     title:"Gmail／Outlook 每日必處理過濾與 Google 安全提醒",
+     summary:"1 月 1 日 Gmail 10 封必處理 0 封、Outlook 12 封必處理 0 封；下一次 1 月 2 日 08:34／08:50（台北時間）。另 Google 安全提醒（1 月 1 日台北時間晚間）四項待 Jan 確認是否本人操作：22:51 Linux 裝置新登入、22:57 帳號添加人臉視頻、23:16 授權「Untitled project」存取部分帳號資料、23:50 Mac OS 裝置新登入。",
+     details:["1 月 1 日 Gmail 10 封，必處理 0 封；Outlook 12 封，必處理 0 封。","下一次 1 月 2 日 08:34／08:50（台北時間）。","Google 安全提醒（1 月 1 日台北時間晚間）四項待 Jan 確認是否本人操作。","22:51 Linux 裝置新登入。","22:57 帳號添加人臉視頻。","23:16 授權「Untitled project」存取部分帳號資料。","23:50 Mac OS 裝置新登入。"],
+     request:"Google 安全提醒四項（1 月 1 日晚間 Linux 新登入、人臉視頻、Untitled project 授權、Mac OS 新登入）我確認後回覆你是否本人操作；也請執行今天的 Gmail 與 Outlook 必處理過濾，只列必須我本人處理的信。"},
+    {id:"huanghu", group:"work", status:"wait", date:"等更新版時間表",
+     title:"黃湖設備交付時間表確認",
+     summary:"仍未收到任建剛更新版時間表。",
+     details:["仍未收到任建剛更新版時間表。"],
+     request:"黃湖設備交付時間表仍未收到任建剛的更新版時間表，收到後請幫我核對。"}
+  ];
+
+  var state = {filter:"all", query:"", segment:"all"};
+  var groupsEl = document.getElementById("groups");
+  var pillsEl = document.getElementById("pills");
+  var resultLine = document.getElementById("resultLine");
+
+  function inSegment(item){
+    return state.segment === "all" || domainOf(item) === state.segment;
+  }
+  function counts(){
+    var c = {all:0, needs:0, doing:0, watch:0, wait:0};
+    ITEMS.forEach(function(i){
+      if (!inSegment(i)) return;
+      c.all++; c[i.status]++;
+    });
+    return c;
+  }
+  function updateSegmentUI(){
+    var totals = {all:ITEMS.length, life:0, work:0};
+    var needs = {all:0, life:0, work:0};
+    ITEMS.forEach(function(i){
+      totals[domainOf(i)]++;
+      if (i.status === "needs"){ needs.all++; needs[domainOf(i)]++; }
+    });
+    document.querySelectorAll(".seg-btn").forEach(function(b){
+      b.setAttribute("aria-pressed", state.segment === b.getAttribute("data-segment") ? "true" : "false");
+    });
+    document.querySelectorAll("[data-seg-count]").forEach(function(el){
+      el.textContent = totals[el.getAttribute("data-seg-count")] + " 件";
+    });
+    var n = needs[state.segment];
+    var title = document.getElementById("bannerTitle");
+    var sub = document.getElementById("bannerSub");
+    var btn = document.getElementById("bannerBtn");
+    if (state.segment === "all"){
+      title.textContent = "需要你處理：" + n + " 件";
+      sub.textContent = "生活區 " + needs.life + " 件、工作區 " + needs.work + " 件。1) Google 安全提醒確認（1 月 1 日晚間四項帳號活動，待確認是否本人操作）；2) 讀書心得空間接進讀書晨報（待提供 12 月 28 日後標題／檔案／連結，下一次更新 1 月 2 日 11:15）；3) 勞保遺屬年金補件（勾選後送回，是否已送出未確認、無已知期限）。其餘 Muse 監控中，不用你盯。";
+    } else if (n > 0){
+      title.textContent = SEGMENTS[state.segment].label + "需要你處理：" + n + " 件";
+      sub.textContent = "決策與確認都在這裡，其餘 Muse 監控中，不用你盯。";
+    } else {
+      title.textContent = SEGMENTS[state.segment].label + "沒有需要你處理的事項";
+      sub.textContent = "這一區 Muse 監控中，不用你盯。";
+    }
+    btn.hidden = n === 0;
+  }
+  var FILTERS = [
+    {id:"all", label:"全部"}, {id:"needs", label:"需要你"},
+    {id:"doing", label:"進行中"}, {id:"watch", label:"監控中"}, {id:"wait", label:"等待中"}
+  ];
+  function renderPills(){
+    var c = counts();
+    pillsEl.innerHTML = "";
+    FILTERS.forEach(function(f){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill" + (f.id === "needs" ? " urgent" : "");
+      b.setAttribute("aria-pressed", state.filter === f.id ? "true" : "false");
+      b.innerHTML = f.label + '<span class="n">' + c[f.id] + "</span>";
+      b.addEventListener("click", function(){ state.filter = f.id; render(); });
+      pillsEl.appendChild(b);
+    });
+  }
+  function matches(item){
+    if (!inSegment(item)) return false;
+    if (state.filter !== "all" && item.status !== state.filter) return false;
+    if (!state.query) return true;
+    var hay = (item.title + " " + item.summary + " " + item.details.join(" ") + " " + item.date + " " + SEGMENTS[domainOf(item)].label).toLowerCase();
+    return hay.indexOf(state.query.toLowerCase()) !== -1;
+  }
+  function render(){
+    updateSegmentUI();
+    renderPills();
+    groupsEl.innerHTML = "";
+    var shown = 0;
+    var zoneShown = {};
+    GROUPS.forEach(function(g){
+      var items = ITEMS.filter(function(i){ return i.group === g.id && matches(i); });
+      if (!items.length) return;
+      shown += items.length;
+      if (!zoneShown[g.domain] && !(typeof prefs !== "undefined" && prefs.hidden[g.id])){
+        zoneShown[g.domain] = true;
+        var zoneItems = ITEMS.filter(function(i){ return domainOf(i) === g.domain && matches(i); });
+        var zone = document.createElement("div");
+        zone.className = "zone-head " + g.domain;
+        zone.innerHTML = "<h2>" + SEGMENTS[g.domain].label + '</h2><span class="zone-count">' +
+          zoneItems.length + ' 件</span><span class="hint">' + SEGMENTS[g.domain].hint + "</span>";
+        groupsEl.appendChild(zone);
+      }
+      var sec = document.createElement("section");
+      sec.className = "group";
+      sec.setAttribute("data-section", g.id);
+      sec.setAttribute("data-domain", g.domain);
+      sec.id = "group-" + g.id;
+      var head = document.createElement("div");
+      head.className = "group-head";
+      head.innerHTML = "<h2>" + g.title + '</h2><span class="sec-count">' + items.length + ' 件</span><span class="hint">' + g.hint + "</span>";
+      sec.appendChild(head);
+      var rows = document.createElement("div");
+      rows.className = "rows";
+      items.forEach(function(item){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "row";
+        b.setAttribute("aria-haspopup", "dialog");
+        b.innerHTML = '<span class="row-main"><span class="row-title">' + item.title + "</span>" +
+          '<span class="row-summary" style="display:block">' + item.summary + "</span>" +
+          '<span class="row-meta"><span class="chip ' + domainOf(item) + '">' + SEGMENTS[domainOf(item)].label + "</span>" +
+          '<span class="chip ' + STATUS[item.status].cls + '">' + STATUS[item.status].label + "</span>" +
+          '<span class="chip">' + item.date + "</span></span></span>" +
+          '<span class="chev" aria-hidden="true">›</span>';
+        b.addEventListener("click", function(){ openDetail(item); });
+        rows.appendChild(b);
+      });
+      sec.appendChild(rows);
+      groupsEl.appendChild(sec);
+    });
+    if (!shown){
+      var empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "沒有符合的事項。換個關鍵字，或切回「全部」。";
+      groupsEl.appendChild(empty);
+    }
+    resultLine.textContent = SEGMENTS[state.segment].label + "：顯示 " + shown + " / " + counts().all + " 件" +
+      (state.query ? "，搜尋「" + state.query + "」" : "") + "。點任一列看細節。";
+    applySectionVisibility();
+  }
+
+  document.getElementById("searchInput").addEventListener("input", function(e){
+    state.query = e.target.value.trim();
+    render();
+  });
+  document.getElementById("bannerBtn").addEventListener("click", function(){
+    state.filter = "needs";
+    render();
+    var el = document.getElementById("groups");
+    if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  var dlg = document.getElementById("detailDlg");
+  var currentRequest = "";
+  function openDetail(item){
+    document.getElementById("dlgMeta").innerHTML =
+      '<span class="chip ' + domainOf(item) + '">' + SEGMENTS[domainOf(item)].label + "</span>" +
+      '<span class="chip ' + STATUS[item.status].cls + '">' + STATUS[item.status].label + "</span>" +
+      '<span class="chip">' + item.date + "</span>";
+    document.getElementById("dlgTitle").textContent = item.title;
+    document.getElementById("dlgSummary").textContent = item.summary;
+    var ul = document.getElementById("dlgDetails");
+    ul.innerHTML = "";
+    item.details.forEach(function(d){
+      var li = document.createElement("li");
+      li.textContent = d;
+      ul.appendChild(li);
+    });
+    currentRequest = item.request;
+    document.getElementById("dlgRequest").textContent = item.request;
+    document.getElementById("copyMsg").textContent = "";
+    if (typeof dlg.showModal === "function") dlg.showModal();
+    else dlg.setAttribute("open", "");
+  }
+  document.getElementById("closeDlg").addEventListener("click", function(){ dlg.close(); });
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var msg = document.getElementById("copyMsg");
+    function done(ok){ msg.textContent = ok ? "已複製，貼回對話即可" : "複製失敗，請長按上方文字手動複製"; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(currentRequest).then(function(){ done(true); }, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = currentRequest;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+  });
+
+  /* Customize: density + section toggles, saved on this device */
+  var SECTIONS = [
+    {id:"courses", label:"人生課程表（生活）"},
+    {id:"health", label:"健康（生活）"}, {id:"money", label:"金錢（生活）"},
+    {id:"learning", label:"學習（生活）"}, {id:"work", label:"工作事項（工作）"},
+    {id:"coming", label:"即將到來"}, {id:"crossword", label:"每日填字（生活）"}
+  ];
+  var prefs = {density:"comfy", hidden:{}, segment:"all"};
+  try {
+    var saved = localStorage.getItem("jan-dash-prefs");
+    if (saved) prefs = JSON.parse(saved);
+  } catch(e){}
+  function savePrefs(){
+    try { localStorage.setItem("jan-dash-prefs", JSON.stringify(prefs)); } catch(e){}
+  }
+  function applySectionVisibility(){
+    SECTIONS.forEach(function(s){
+      document.querySelectorAll('[data-section="' + s.id + '"]').forEach(function(el){
+        var domain = el.getAttribute("data-domain");
+        var offSegment = domain && state.segment !== "all" && domain !== state.segment;
+        el.hidden = !!prefs.hidden[s.id] || !!offSegment;
+      });
+    });
+    document.querySelectorAll("#comingCard [data-domain]").forEach(function(el){
+      var domain = el.getAttribute("data-domain");
+      el.hidden = state.segment !== "all" && domain !== state.segment;
+    });
+  }
+  if (prefs.segment && SEGMENTS[prefs.segment]) state.segment = prefs.segment;
+  document.querySelectorAll(".seg-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.segment = b.getAttribute("data-segment");
+      prefs.segment = state.segment;
+      savePrefs();
+      render();
+    });
+  });
+  function applyDensity(){
+    document.body.classList.toggle("compact", prefs.density === "compact");
+    document.getElementById("densityComfy").setAttribute("aria-pressed", prefs.density === "comfy" ? "true" : "false");
+    document.getElementById("densityCompact").setAttribute("aria-pressed", prefs.density === "compact" ? "true" : "false");
+  }
+  var togglesEl = document.getElementById("sectionToggles");
+  SECTIONS.forEach(function(s){
+    var label = document.createElement("label");
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !prefs.hidden[s.id];
+    cb.addEventListener("change", function(){
+      prefs.hidden[s.id] = !cb.checked;
+      savePrefs();
+      applySectionVisibility();
+    });
+    label.appendChild(cb);
+    label.appendChild(document.createTextNode(s.label));
+    togglesEl.appendChild(label);
+  });
+  document.getElementById("densityComfy").addEventListener("click", function(){
+    prefs.density = "comfy"; savePrefs(); applyDensity();
+  });
+  document.getElementById("densityCompact").addEventListener("click", function(){
+    prefs.density = "compact"; savePrefs(); applyDensity();
+  });
+  var customDlg = document.getElementById("customDlg");
+  document.getElementById("customizeBtn").addEventListener("click", function(){
+    if (typeof customDlg.showModal === "function") customDlg.showModal();
+    else customDlg.setAttribute("open", "");
+  });
+  document.getElementById("closeCustom").addEventListener("click", function(){ customDlg.close(); });
+  customDlg.addEventListener("click", function(e){ if (e.target === customDlg) customDlg.close(); });
+
+  /* Crossword 4x4 word square (2027-01-02) */
+  var SOLUTION = ["WARM","AREA","READ","MADE"];
+  var NUMBERS = {0:"1",1:"2",2:"3",3:"4",4:"2",8:"3",12:"4"};
+  var gridEl = document.getElementById("crossGrid");
+  var cells = [];
+  var savedLetters = "";
+  try { savedLetters = localStorage.getItem("jan-dash-crossword-2027-01-02") || ""; } catch(e){}
+  for (var i = 0; i < 16; i++){
+    (function(idx){
+      var cell = document.createElement("div");
+      cell.className = "cell";
+      if (NUMBERS[idx]){
+        var num = document.createElement("span");
+        num.className = "num";
+        num.textContent = NUMBERS[idx];
+        cell.appendChild(num);
+      }
+      var input = document.createElement("input");
+      input.type = "text";
+      input.maxLength = 1;
+      input.autocomplete = "off";
+      input.setAttribute("aria-label", "第 " + (Math.floor(idx/4)+1) + " 列第 " + (idx%4+1) + " 格");
+      if (savedLetters[idx]) input.value = savedLetters[idx];
+      input.addEventListener("input", function(){
+        input.value = input.value.replace(/[^a-zA-Z]/g, "").toUpperCase().slice(-1);
+        cell.classList.remove("ok","bad");
+        saveLetters();
+        if (input.value && idx < 15) cells[idx+1].input.focus();
+      });
+      input.addEventListener("keydown", function(e){
+        if (e.key === "Backspace" && !input.value && idx > 0){
+          cells[idx-1].input.focus();
+        }
+      });
+      cell.appendChild(input);
+      gridEl.appendChild(cell);
+      cells.push({cell:cell, input:input});
+    })(i);
+  }
+  function saveLetters(){
+    var s = cells.map(function(c){ return c.input.value || " "; }).join("");
+    try { localStorage.setItem("jan-dash-crossword-2027-01-02", s); } catch(e){}
+  }
+  document.getElementById("checkBtn").addEventListener("click", function(){
+    var right = 0, filled = 0;
+    cells.forEach(function(c, idx){
+      var want = SOLUTION[Math.floor(idx/4)][idx%4];
+      c.cell.classList.remove("ok","bad");
+      if (!c.input.value) return;
+      filled++;
+      if (c.input.value === want){ c.cell.classList.add("ok"); right++; }
+      else c.cell.classList.add("bad");
+    });
+    var msg = document.getElementById("crossMsg");
+    if (right === 16) msg.textContent = "全部答對。橫直同組真英文單字，這是文字方陣。";
+    else if (!filled) msg.textContent = "先填幾個字母再檢查。提示：1 橫是「溫暖的」。";
+    else msg.textContent = "答對 " + right + " / 16 格，紅框的再想想。";
+  });
+  document.getElementById("clearBtn").addEventListener("click", function(){
+    cells.forEach(function(c){
+      c.input.value = "";
+      c.cell.classList.remove("ok","bad");
+    });
+    saveLetters();
+    document.getElementById("crossMsg").textContent = "已清除。橫直都是真英文單字。";
+    cells[0].input.focus();
+  });
+
+  applyDensity();
+  render();
+})();
+</script>
+</body>
+</html>
